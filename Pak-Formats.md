@@ -14,4 +14,15 @@ Each version is identified by a 4 byte magic at the start of the file, below sho
 | TimeSplitters 2 | GC | P8CK |
 | TimeSplitters 2 | XBox | P8CK |
 | TimeSplitters 3 | PS2 | P5CK |
-| TimeSplitters 3 | GC | P5CK (variation) |
+| TimeSplitters 3 | GC | P5CK |
+| Second Sight | PC | P4CK (variation) |
+
+# Format Spec
+## P4CK
+| Name | Offset | Type | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| Magic | 0 | char[4] | A 4 char string to ID the file format |
+| Dir Listing Offset| 4 | uint_32 | The offset to start of the file list |
+| Dir Listing Length| 8 | uint_32 | The size in bytes of the file listing |
+
+
