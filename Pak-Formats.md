@@ -22,7 +22,17 @@ Each version is identified by a 4 byte magic at the start of the file, below sho
 | Name | Offset | Type | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | Magic | 0 | char[4] | A 4 char string to ID the file format |
-| Dir Listing Offset| 4 | uint_32 | The offset to start of the file list |
-| Dir Listing Length| 8 | uint_32 | The size in bytes of the file listing |
+| Dir Listing Offset | 4 | uint_32 | The offset to start of the file list |
+| Dir Listing Length | 8 | uint_32 | The size in bytes of the file listing |
 
+Seek to the "Dir Listing Offset" to read the file Entries, these contain the offset and sizes for each file that the pak contains.
 
+To get the number of entries divide the "Dir Listing Length" by the size of the dir entry (72 bytes)
+
+The file entry format is as below
+ Name | Type | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| Name | char[48] | A 48 char long string for the file name and path |
+| Offset | uint_32 | The offset to the start of the file data from the very start of the pak |
+| Length | uint_32  | The size in bytes of the file data |
+| Unknown | uint_32  | Unknown, only seen it be 0 |
