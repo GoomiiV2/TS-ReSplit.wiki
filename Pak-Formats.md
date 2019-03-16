@@ -30,8 +30,9 @@ Seek to the "Dir Listing Offset" to read the file Entries, these contain the off
 To get the number of entries divide the "Dir Listing Length" by the size of the dir entry (72 bytes)
 
 The file entry format is as below
+
 | Name | Type | Description |
-| ------------- | ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- |
 | Name | char[48] | A 48 char long string for the file name and path |
 | Offset | uint_32 | The offset to the start of the file data from the very start of the pak |
 | Length | uint_32  | The size in bytes of the file data |
