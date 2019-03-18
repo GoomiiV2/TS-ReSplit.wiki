@@ -37,3 +37,19 @@ The file entry format is as below
 | Offset | uint_32 | The offset to the start of the file data from the very start of the pak |
 | Length | uint_32  | The size in bytes of the file data |
 | Unknown | uint_32  | Unknown, only seen it be 0 |
+
+Getting each file is then just a matter of seeking to the offset in the entry from the start of the file and reading "Length" bytes.
+
+## P4CK (Second Sight variation)
+Same as normal P4CK file only the file entry def is different.
+It doesn't have the file name as a part of the entry.
+
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| ID | uint_32  | ID for the file |
+| Offset | uint_32 | The offset to the start of the file data from the very start of the pak |
+| Length | uint_32  | The size in bytes of the file data |
+| Unknown | uint_32  | Unknown, only seen it be 0 |
+
+The file names for the files can be found just after the last file entry.
+Its just an array of null terminated strings in the same order as the file entries
