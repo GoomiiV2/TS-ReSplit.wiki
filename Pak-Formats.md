@@ -13,6 +13,7 @@ Each version is identified by a 4 byte magic at the start of the file, below sho
 | TimeSplitters 2 | PS2 | P4CK |
 | TimeSplitters 2 | GC | P8CK |
 | TimeSplitters 2 | XBox | P8CK |
+| TimeSplitters 2 | Homefront Easter Egg | P8CK |
 | TimeSplitters 3 | PS2 | P5CK |
 | TimeSplitters 3 | GC | P5CK |
 | Second Sight | PC | P4CK (variation) |
@@ -76,7 +77,7 @@ On the Game Cube version the filenames are contained in a separate .c2n file.
 Each line is a file entry in the format:
 ``HexHash  Filepath``
 
-## P5CK
+## P8CK
 ### Header
 | Name | Offset | Type | Description |
 | ------------- | ------------- | ------------- | ------------- |
