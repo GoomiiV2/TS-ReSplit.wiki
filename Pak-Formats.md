@@ -53,3 +53,24 @@ It doesn't have the file name as a part of the entry.
 
 The file names for the files can be found just after the last file entry.
 Its just an array of null terminated strings in the same order as the file entries
+
+## P5CK
+### Header
+| Name | Offset | Type | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| Magic | 0 | char[4] | A 4 char string to ID the file format |
+| Dir Listing Offset | 4 | uint_32 | The offset to start of the file list |
+| Dir Listing Length | 8 | uint_32 | The size in bytes of the file listing |
+
+### File Entry
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| ID | uint_32  | The filepath hased |
+| Offset | uint_32 | The offset to the start of the file data from the very start of the pak |
+| Length | uint_32  | The size in bytes of the file data |
+| Unknown | uint_32  | Unknown, only seen it be 0 |
+
+On the Game Cube version the filenames are contained in a separate .c2n file.
+Each line is a file entry in the format:
+``Hex Hash  Filepath``
+
