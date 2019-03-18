@@ -40,6 +40,8 @@ The file entry format is as below
 
 Getting each file is then just a matter of seeking to the offset in the entry from the start of the file and reading "Length" bytes.
 
+Files are padded to the nearest ``2048`` byte size with 0's.
+
 ## P4CK (Second Sight variation)
 Same as normal P4CK file only the file entry def is different.
 It doesn't have the file name as a part of the entry.
@@ -72,5 +74,23 @@ Its just an array of null terminated strings in the same order as the file entri
 
 On the Game Cube version the filenames are contained in a separate .c2n file.
 Each line is a file entry in the format:
-``Hex Hash  Filepath``
+``HexHash  Filepath``
 
+## P5CK
+### Header
+| Name | Offset | Type | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| Magic | 0 | char[4] | A 4 char string to ID the file format |
+| Dir Listing Offset | 4 | uint_32 | The offset to start of the file list |
+| Dir Listing Length | 8 | uint_32 | The size in bytes of the file listing |
+| Names Listing Offset | 12 | uint_32 | The size in bytes of the file listing |
+
+### File Entry
+| Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| Unknown | uint_32  |  |
+| Offset | uint_32 | The offset to the start of the file data from the very start of the pak |
+| Length | uint_32  | The size in bytes of the file data |
+
+Seek to the ``Names Listing Offset`` to find an array of null terminated string for the file names.
+The strings are in the same order as the file entries
