@@ -2,7 +2,7 @@ The various Free Radical games (TimeSpliters 1 thru 3 and Second Sight) all use 
 
 The format itself is pretty simple and easy to parse and feature no compression, there however are many variations used across platforms and games.
 
-The [TSPak.cs](TS ReSplit/Assets/Scripts/TSLoader/TSPak.cs) handles loading and parseing of all the known version and the tool Splitter in this repo can extract from them (and repack some)
+The [TSPak.cs](https://github.com/GoomiChan/TS-ReSplit/blob/master/TS%20ReSplit/Assets/Scripts/TSLoader/TSPak.cs) handles loading and parseing of all the known version and the tool Splitter in this repo can extract from them (and repack some)
 
 # The Format variations
 Each version is identified by a 4 byte magic at the start of the file, below shows what games and what platforms each format is used in.
