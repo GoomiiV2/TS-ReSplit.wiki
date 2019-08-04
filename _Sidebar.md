@@ -1,1 +1,9 @@
-* 
+- File Formats
+    - [PAK Files](Pak-Formats) 
+- TimeSplitters 2
+    - File Formats
+        - [Textures](TS2-Texture-Formats)
+        - [Models](TS2-Model)
+        - [PAD](TS2-PAD-File)
+- Tools
+    - [Splitter](Splitter--A-pak-unpacker-and-repacker)
