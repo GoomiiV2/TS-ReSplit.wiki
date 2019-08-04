@@ -10,6 +10,14 @@ TimeSplitters 2 used differn't texture formats depending on the platform.
 The PS2 version used a custom format that used an internal 256 color palette per texture.
 
 The format for the custom format used on the PS2 is as below:
+
 | Name | Offset | Type | Description |
 | ------------- | ------------- | ------------- | ------------- |
-| Magic | 0 | char[4] | A 4 char string to ID the file format |
+| Magic | 0 | uint | An ID for the format (or a flag maybe, seems to always be 1) |
+| Flags | 4 | uint | Unknown |
+| Width | 8 | uint | Width of the image |
+| Height | 12 | uint | Height of the image |
+| Palette | 16 | uint[256] | The palette for the image, 256 RGBA8 colors |
+| Pixels | 272 | byte[Width * Height] | an array of byte indexes into the palette |
+
+To get the color for a pixel you need to use the byte value to lookup into the palette array to get the color for that image.
