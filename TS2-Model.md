@@ -1,6 +1,9 @@
 TimeSplitters 2 model format as it is for the PS2 version, the Xbox and GameCube version should be similar (different endianness) but I have had a good look at those yet.
 
 # PS2 Format
+
+For now the best documentation of this format is [here](https://github.com/GoomiChan/TS-ReSplit/blob/master/TS%20ReSplit/Assets/Scripts/TSLoader/Ts2Model.cs)
+
 ## Header
 
 | Name | Offset | Type | Description |
