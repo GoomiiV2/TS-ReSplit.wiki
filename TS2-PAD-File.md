@@ -2,6 +2,8 @@ The PAD file is used to store AI nav waypoints and pickup locations for the leve
 
 The file is normally located in the ``pad\data\level35.raw`` folder of a level pak, where ``level35`` is the level name.
 
+[This file handles the loading and parsing of this format](https://github.com/GoomiChan/TS-ReSplit/blob/master/TS%20ReSplit/Assets/Scripts/TSLoader/TS2Pad.cs)
+
 ## Header
 
 | Name | Offset | Type | Description |
