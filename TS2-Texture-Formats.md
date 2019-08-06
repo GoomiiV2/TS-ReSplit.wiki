@@ -20,4 +20,7 @@ The format for the custom format used on the PS2 is as below:
 | Palette | 16 | uint[256] | The palette for the image, 256 RGBA8 colors |
 | Pixels | 272 | byte[Width * Height] | an array of byte indexes into the palette |
 
+The CLUT entries are swizzled, so you need to swap bits 3 and 4 on the index for them.
+eg if you are loading CLUT entry 8 then it should be placed as entry 16.
+
 To get the color for a pixel you need to use the byte value to lookup into the palette array to get the color for that image.
